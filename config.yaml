@@ -1,0 +1,24 @@
+listen_host: 0.0.0.0
+listen_port: 8080
+
+ping_token_header:
+  name: X-Ping-Token
+  value: "change-me"
+
+rules:
+  - entity_id: binary_sensor.front_door_package
+    event_type: package_detected
+
+camera_entity_id: camera.front_door
+
+actions:
+  ha_persistent_notification:
+    title: "Package detected"
+    message: "A package was detected at the front door."
+  ha_notify_service:
+    service: notify.mobile_app_my_phone
+    message: "Package detected at the front door."
+  voice_announcement:
+    message: "Package detected at the front door."
+    command_path: /Users/clay/clawd/tools/clay_voice.py
+  save_snapshot_dir: /tmp/package_sentinel_snapshots
